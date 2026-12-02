@@ -144,13 +144,17 @@ Heat is a property of the field, not the repo. Check 3–5 peers in the same cat
 
 **Benchmark theatre.** Stars driven by a launch post, not usage. Check whether anything *depends* on it.
 
+**PR swarm (issue race).** Simple open bug issues attract 2–5 competing PRs within hours (often from automated agents), and good PRs get closed as `superseded`. Sample 3–5 recent bug issues with `gh pr list --repo $R --state open --search "<issue#>"`. If multiple PRs race each issue, stop picking from public issues — use the tool, find your own bug, and open the PR directly.
+
 ---
 
 ## Then check friendliness (do this before writing code)
 
-- **Rejection rate.** `is:pr is:unmerged is:closed` vs `is:merged` over 90 days. Under 10% = welcoming. Over 40% = they engage then discard; expensive.
+- **Rejection rate (all PRs vs. outsiders).** `is:pr is:unmerged is:closed` vs `is:merged` over 90 days. Check both overall and specifically for `CONTRIBUTOR` / `FIRST_TIME_CONTRIBUTOR` PRs so internal staff/bot merges don't mask a high outsider rejection rate. Under 10% = welcoming. Over 40% = they engage then discard; expensive.
+- **PR competition per issue (duplicate PR density).** Sample 3–5 recent open bug issues for competing PRs (`gh pr list --repo $R --state open --search "<issue#>"`) and check how often closed-unmerged PRs are marked superseded/duplicate. 0–1 PR per issue = fair odds. 2+ competing PRs per issue = crowded; bring your own bug + PR directly instead of picking public issues.
+- **External `feat:` vs `fix:` mix.** Inspect titles of recent merged outsider PRs. If outsiders only land small `fix:` / `docs:` PRs and zero `feat:` PRs, get maintainer buy-in on an issue before building a feature. Pair this with overall `feat:` vs `fix:` pace to tell maintenance-mode repos (low `feat:`, steady `fix:`) apart from high-churn repos (high `feat:` + high `fix:`).
 - **Backlog ratio.** Open PRs ÷ merges-per-90d. Under 1.0 = keeping up. Over 3.0 = your PR will sit.
-- **Time to first review.** Open a trivial doc PR and measure. > 2 weeks = deprioritised.
+- **Time to first human maintainer review.** Distinguish automated bot reviews from an actual maintainer response (and check whether first-time fork CI sits waiting for manual approval). Open a trivial doc PR and measure. > 2 weeks = deprioritised.
 - **Rejection tone.** Read 5 closed-unmerged PRs. Explained, or silently closed?
 - **`CONTRIBUTING.md`, PR/issue templates, `Makefile`, pre-commit.** Their presence predicts whether your PR gets merged or bikeshedded. Check `.github/` as a directory — per-file 404s are unreliable.
 - **CI on your target hardware.** `gh api repos/$R/actions/runs`. If CI only covers NVIDIA and you have AMD, you cannot validate your own work.
@@ -195,3 +199,4 @@ Max 50. **≥ 35 commit · 22–34 trial one PR · < 22 walk away.**
 10. Heat decays in months. Re-run this check before every new commitment.
 11. Prefer the #2 project in a hot category over the #1 — same field heat, far better odds of mattering.
 12. Where contributors *went* is a better career signal than where the repo ranks. Check their current employers.
+13. Check PR competition per issue. If recent bugs attract 2+ competing PRs within hours, stop hunting public issues — use the tool, find your own bug, and open the PR directly.
