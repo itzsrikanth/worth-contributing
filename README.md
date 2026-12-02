@@ -13,6 +13,7 @@ Using read-only `gh` CLI queries, the skill runs a structured 4-gate check and 5
 3. **Gate 3 — Heat normalized by size:** Merges per 1,000 stars and current vs. lifetime star velocity.
 4. **Gate 4 — Field heat & capture risk:** Peer comparison, vendor capture, gated migrations, and common OSS traps (*abandoned enthusiasm*, *decorative labels*, *payroll velocity*, *benchmark theatre*).
 5. **Friendliness & DX:** Overall and outsider rejection rates, PR competition per issue (duplicate PR density), external `feat:` vs `fix:` mix, PR backlog ratio, time to first human review, review tone, CI coverage, CLA requirements, and local buildability.
+6. **Persona presets ([`references/personas.md`](references/personas.md)):** Tailors weighting and deal-breakers for *Career / Frontier-Lab Builders*, *First-Time OSS Contributors*, *Work-Aligned Contributors*, and *Dependency Evaluators*.
 
 ## Prerequisites
 

@@ -185,6 +185,17 @@ Max 50. **≥ 35 commit · 22–34 trial one PR · < 22 walk away.**
 
 ---
 
+## Personas
+
+Different contributors optimize for different outcomes. After running the 4 gates, apply the matching profile from [`references/personas.md`](references/personas.md):
+
+- **Career / Frontier-Lab Builder** — prioritizes employer spread, outsider merge rate, infra depth, and low PR swarm.
+- **First-Time OSS Contributor** — prioritizes local buildability, low rejection rate, friendly review tone, and fresh good-first-issues.
+- **Work-Aligned Contributor** — prioritizes stack overlap, CLA/license compatibility, and external `feat:`/`fix:` acceptance.
+- **Dependency Evaluator** — prioritizes bus factor, backlog ratio, and release/CI health.
+
+---
+
 ## Rules of thumb
 
 1. Popularity is not permission.
